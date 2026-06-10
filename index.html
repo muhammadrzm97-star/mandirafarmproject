@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mandira Farm — Budidaya Lobster Air Tawar</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-50: #E1F5EE;
+    --green-100: #9FE1CB;
+    --green-400: #1D9E75;
+    --green-600: #0F6E56;
+    --green-800: #085041;
+    --green-900: #04342C;
+    --amber-400: #EF9F27;
+    --amber-100: #FAC775;
+    --blue-50: #E6F1FB;
+    --blue-400: #378ADD;
+    --purple-50: #EEEDFE;
+    --purple-400: #7F77DD;
+    --coral-50: #FAECE7;
+    --coral-400: #D85A30;
+    --font: 'Plus Jakarta Sans', sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 16px rgba(4,52,44,0.08);
+    --shadow-md: 0 4px 32px rgba(4,52,44,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); color: #1a1a1a; background: #fff; line-height: 1.6; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(29,158,117,0.15);
+    padding: 0 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-icon {
+    width: 40px; height: 40px;
+    background: var(--green-400); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .nav-logo-text { font-size: 17px; font-weight: 700; color: var(--green-800); }
+  .nav-logo-sub { font-size: 11px; color: var(--green-600); margin-top: -2px; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 14px; color: #444; text-decoration: none; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--green-400); }
+  .nav-cta {
+    background: var(--green-400); color: #fff;
+    border: none; padding: 10px 20px;
+    border-radius: var(--radius-sm); font-size: 14px;
+    font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--font);
+    transition: background .2s, transform .1s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--green-600); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--green-50) 0%, #c8f0e0 60%, #a8e6cc 100%);
+    padding: 5rem 2.5rem 4rem;
+    display: flex; align-items: center;
+    gap: 4rem; min-height: 90vh;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '🦞';
+    position: absolute; right: -40px; bottom: -40px;
+    font-size: 320px; opacity: 0.07;
+    pointer-events: none; user-select: none;
+    transform: rotate(-15deg);
+  }
+  .hero-left { flex: 1.2; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #fff; border: 1.5px solid var(--green-100);
+    color: var(--green-600); font-size: 12px; font-weight: 600;
+    padding: 5px 14px; border-radius: 20px; margin-bottom: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700; line-height: 1.15;
+    color: var(--green-800);
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--green-400); }
+  .hero-desc {
+    font-size: 16px; color: var(--green-600); line-height: 1.75;
+    margin-bottom: 2rem; max-width: 480px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green-400); color: #fff;
+    border: none; padding: 13px 24px;
+    border-radius: var(--radius-sm); font-size: 15px;
+    font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--font); transition: all .2s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { background: var(--green-600); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(29,158,117,0.35); }
+  .btn-outline {
+    background: transparent; color: var(--green-600);
+    border: 2px solid var(--green-400); padding: 13px 24px;
+    border-radius: var(--radius-sm); font-size: 15px;
+    font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--font); transition: all .2s;
+    text-decoration: none;
+  }
+  .btn-outline:hover { background: var(--green-50); transform: translateY(-2px); }
+  .hero-right { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 380px; position: relative; z-index: 1; }
+  .stat-card {
+    background: #fff; border-radius: var(--radius);
+    padding: 1.25rem; box-shadow: var(--shadow);
+    border: 1px solid rgba(29,158,117,0.12);
+    transition: transform .2s;
+  }
+  .stat-card:hover { transform: translateY(-3px); }
+  .stat-icon { font-size: 22px; margin-bottom: 10px; }
+  .stat-num { font-size: 24px; font-weight: 700; color: var(--green-800); }
+  .stat-lbl { font-size: 12px; color: var(--green-600); margin-top: 2px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2.5rem; }
+  .section-eyebrow { font-size: 12px; font-weight: 700; color: var(--green-400); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+  .section-title { font-size: clamp(22px, 2.5vw, 30px); font-weight: 700; color: var(--green-800); margin-bottom: 0.75rem; }
+  .section-sub { font-size: 15px; color: #666; max-width: 560px; line-height: 1.7; margin-bottom: 2.5rem; }
+
+  /* ── PRODUK ── */
+  .products { background: #fff; }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .product-card {
+    background: #fff; border: 1px solid #e8e8e8;
+    border-radius: var(--radius); padding: 1.5rem;
+    cursor: pointer; transition: all .25s;
+    position: relative; overflow: hidden;
+  }
+  .product-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--green-400);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+  .product-card:hover { border-color: var(--green-400); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+  .product-card:hover::after { transform: scaleX(1); }
+  .product-icon-wrap {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 1rem;
+  }
+  .badge-hot {
+    position: absolute; top: 14px; right: 14px;
+    font-size: 10px; font-weight: 700;
+    background: var(--green-400); color: #fff;
+    padding: 3px 10px; border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+  .badge-rec {
+    position: absolute; top: 14px; right: 14px;
+    font-size: 10px; font-weight: 700;
+    background: var(--amber-400); color: #fff;
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .product-name { font-size: 15px; font-weight: 700; color: var(--green-800); margin-bottom: 6px; }
+  .product-desc { font-size: 13px; color: #666; line-height: 1.55; margin-bottom: 14px; }
+  .product-price { font-size: 14px; font-weight: 700; color: var(--green-400); }
+
+  /* ── USP ── */
+  .usp { background: var(--green-900); }
+  .usp .section-eyebrow { color: var(--green-100); }
+  .usp .section-title { color: #fff; }
+  .usp .section-sub { color: var(--green-100); }
+  .usp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .usp-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius); padding: 1.5rem;
+    transition: background .2s;
+  }
+  .usp-card:hover { background: rgba(255,255,255,0.12); }
+  .usp-icon { font-size: 26px; margin-bottom: 12px; }
+  .usp-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .usp-text { font-size: 13px; color: var(--green-100); line-height: 1.6; }
+
+  /* ── TARGET ── */
+  .target { background: #f8fbf9; }
+  .target-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .target-card {
+    background: #fff; border-radius: var(--radius);
+    padding: 1.5rem; text-align: center;
+    border: 1px solid #e8e8e8; transition: all .2s;
+  }
+  .target-card:hover { border-color: var(--green-400); box-shadow: var(--shadow); }
+  .target-emoji { font-size: 40px; margin-bottom: 12px; display: block; }
+  .target-name { font-size: 14px; font-weight: 700; color: var(--green-800); margin-bottom: 6px; }
+  .target-desc { font-size: 12px; color: #777; line-height: 1.5; }
+
+  /* ── SOSMED ── */
+  .sosmed { background: #fff; }
+  .platform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 2rem; }
+  .platform-card {
+    border: 1px solid #e8e8e8; border-radius: var(--radius);
+    padding: 1.5rem; transition: all .2s;
+  }
+  .platform-card:hover { border-color: var(--green-400); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .platform-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .platform-icon-wrap {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .platform-name { font-size: 15px; font-weight: 700; color: var(--green-800); }
+  .platform-handle { font-size: 12px; color: var(--green-400); font-weight: 600; margin-bottom: 8px; }
+  .platform-target { font-size: 12px; color: #666; }
+  .platform-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .tag { font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+  .tag-green { background: var(--green-50); color: var(--green-600); }
+  .content-mix { display: flex; gap: 10px; flex-wrap: wrap; }
+  .mix-pill {
+    padding: 8px 18px; border-radius: 20px;
+    font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .mix-edu { background: var(--green-50); color: var(--green-600); }
+  .mix-promo { background: #FFF3E0; color: #E65100; }
+  .mix-int { background: var(--purple-50); color: #534AB7; }
+
+  /* ── METRICS ── */
+  .metrics { background: #f8fbf9; }
+  .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .metric-card {
+    background: #fff; border-radius: var(--radius-sm);
+    padding: 1.25rem; border: 1px solid #e8e8e8;
+    text-align: center; transition: all .2s;
+  }
+  .metric-card:hover { box-shadow: var(--shadow); }
+  .metric-val { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .metric-lbl { font-size: 12px; color: #777; line-height: 1.4; margin-bottom: 6px; }
+  .metric-pill {
+    font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 20px; display: inline-block;
+  }
+  .pill-green { background: var(--green-50); color: var(--green-600); }
+  .pill-amber { background: #FFF8E1; color: #F57F17; }
+
+  /* ── CONTACT ── */
+  .contact { background: #fff; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .contact-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 1.25rem; }
+  .contact-icon-wrap {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--green-50);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .contact-lbl { font-size: 12px; color: #888; margin-bottom: 2px; }
+  .contact-val { font-size: 14px; font-weight: 600; color: var(--green-800); }
+  .form-wrap {
+    background: var(--green-50); border-radius: var(--radius);
+    padding: 2rem; border: 1px solid var(--green-100);
+  }
+  .form-title { font-size: 18px; font-weight: 700; color: var(--green-800); margin-bottom: 1.25rem; }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--green-600); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .form-group input,
+  .form-group select {
+    width: 100%; padding: 10px 14px;
+    border: 1.5px solid var(--green-100);
+    border-radius: var(--radius-sm);
+    font-size: 14px; background: #fff;
+    font-family: var(--font); color: #333;
+    transition: border-color .2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus { border-color: var(--green-400); }
+  .btn-wa {
+    width: 100%; background: #25D366; color: #fff;
+    border: none; padding: 13px;
+    border-radius: var(--radius-sm); font-size: 15px;
+    font-weight: 700; cursor: pointer; font-family: var(--font);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 6px; transition: all .2s;
+    text-decoration: none;
+  }
+  .btn-wa:hover { background: #1ebe5a; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.35); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green-900);
+    padding: 3rem 2.5rem 2rem;
+    text-align: center;
+  }
+  .footer-logo { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .footer-tagline { font-size: 14px; color: var(--green-100); font-style: italic; margin-bottom: 1.5rem; }
+  .footer-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .footer-links a { font-size: 13px; color: var(--green-100); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: #fff; }
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin-bottom: 1.5rem; }
+  .footer-socials { display: flex; justify-content: center; gap: 14px; margin-bottom: 1.5rem; }
+  .social-btn {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; text-decoration: none;
+    transition: background .2s;
+  }
+  .social-btn:hover { background: rgba(255,255,255,0.2); }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .hero { flex-direction: column; padding: 3rem 1.25rem; min-height: auto; }
+    .hero-right { max-width: 100%; width: 100%; }
+    section { padding: 3rem 1.25rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🦞</div>
+    <div>
+      <div class="nav-logo-text">Mandira Farm</div>
+      <div class="nav-logo-sub">Budidaya Lobster Air Tawar</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#produk">Produk</a></li>
+    <li><a href="#pelatihan">Pelatihan</a></li>
+    <li><a href="#tentang">Tentang Kami</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+  <a href="https://wa.me/6281398184984" target="_blank" class="nav-cta">
+    📱 Hubungi Kami
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">📍 Cilegon, Banten — Pengiriman Seluruh Indonesia</div>
+    <h1>Dari Bibit Berkualitas<br>Hingga <em>Lobster Konsumsi</em><br>Siap Panen</h1>
+    <p class="hero-desc">Ekosistem bisnis budidaya lobster air tawar terpadu di Banten. Jual bibit, lobster konsumsi, starter kit, hingga kelas pelatihan intensif — semua dalam satu tempat.</p>
+    <div class="hero-btns">
+      <a href="#produk" class="btn-primary">🛒 Lihat Produk</a>
+      <a href="#pelatihan" class="btn-outline">🎓 Daftar Pelatihan</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-icon">🐟</div>
+      <div class="stat-num">5 Lini</div>
+      <div class="stat-lbl">Produk &amp; Jasa</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🚚</div>
+      <div class="stat-num">100%</div>
+      <div class="stat-lbl">Garansi Hidup</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">💬</div>
+      <div class="stat-num">73+</div>
+      <div class="stat-lbl">Pesan WA/Bulan</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📱</div>
+      <div class="stat-num">1.240</div>
+      <div class="stat-lbl">Follower TikTok</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section class="products" id="produk">
+  <div class="section-eyebrow">Produk &amp; Layanan</div>
+  <h2 class="section-title">Lima Lini Produk Unggulan</h2>
+  <p class="section-sub">Dari bibit hingga lobster siap panen — solusi lengkap untuk semua kebutuhan budidaya Anda.</p>
+  <div class="products-grid">
+    <div class="product-card">
+      <span class="badge-hot">TERLARIS</span>
+      <div class="product-icon-wrap" style="background:var(--green-50);">🥚</div>
+      <div class="product-name">Bibit Lobster (1–2 Bulan)</div>
+      <div class="product-desc">Red Claw &amp; Yabby, ukuran 1–3 inch, sehat &amp; bebas penyakit. Min. 50 ekor.</div>
+      <div class="product-price">Rp 10.000 – Rp 15.000/ekor</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon-wrap" style="background:#EAF3DE;">📏</div>
+      <div class="product-name">Ukuran Indukan (3–4 Bulan)</div>
+      <div class="product-desc">3–5 inch, fase rentan sudah terlewati, tingkat mortalitas rendah. Min. 10 ekor.</div>
+      <div class="product-price">Rp 25.000 – Rp 40.000/ekor</div>
+    </div>
+    <div class="product-card">
+      <div class="product-icon-wrap" style="background:var(--coral-50);">🍽️</div>
+      <div class="product-name">Lobster Konsumsi (5–6 Bulan)</div>
+      <div class="product-desc">80–150 gram/ekor, segar, dikemas aerasi khusus. Cocok untuk restoran &amp; konsumen akhir.</div>
+      <div class="product-price">Rp 100.000 – Rp 130.000/kg</div>
+    </div>
+    <div class="product-card">
+      <span class="badge-rec">REKOMENDASI</span>
+      <div class="product-icon-wrap" style="background:var(--blue-50);">📦</div>
+      <div class="product-name">Starter Kit Budidaya</div>
+      <div class="product-desc">40 induk pilihan + pakan 1 kg + panduan digital PDF + garansi kematian bulan pertama.</div>
+      <div class="product-price">Rp 1.500.000/paket</div>
+    </div>
+    <div class="product-card" id="pelatihan">
+      <div class="product-icon-wrap" style="background:var(--purple-50);">🎓</div>
+      <div class="product-name">Kelas Pelatihan Intensif</div>
+      <div class="product-desc">Online via Zoom (3 sesi) atau offline di Cilegon. Materi: bibit, kolam, pakan, penyakit, penjualan.</div>
+      <div class="product-price">Rp 350.000 (online) / Rp 500.000 (offline)</div>
+    </div>
+  </div>
+</section>
+
+<!-- USP -->
+<section class="usp" id="tentang">
+  <div class="section-eyebrow">Keunggulan Kami</div>
+  <h2 class="section-title">Mengapa Mandira Farm?</h2>
+  <p class="section-sub">Satu-satunya ekosistem bisnis lobster air tawar terpadu di wilayah Banten.</p>
+  <div class="usp-grid">
+    <div class="usp-card">
+      <div class="usp-icon">🏪</div>
+      <div class="usp-title">Ekosistem Bisnis Terpadu</div>
+      <div class="usp-text">Bibit + lobster konsumsi + pelatihan dalam satu atap. Tidak perlu cari ke tempat berbeda.</div>
+    </div>
+    <div class="usp-card">
+      <div class="usp-icon">🛡️</div>
+      <div class="usp-title">Garansi Kematian</div>
+      <div class="usp-text">Kematian &gt;10% saat pengiriman? Kami ganti produk atau berikan kredit untuk pembelian berikutnya.</div>
+    </div>
+    <div class="usp-card">
+      <div class="usp-icon">💬</div>
+      <div class="usp-title">Dukungan Purna Jual</div>
+      <div class="usp-text">Akses grup WhatsApp komunitas untuk konsultasi gratis selama masa budidaya berlangsung.</div>
+    </div>
+    <div class="usp-card">
+      <div class="usp-icon">👁️</div>
+      <div class="usp-title">Transparansi Proses</div>
+      <div class="usp-text">Konten behind-the-scenes kolam budidaya di media sosial — membangun kepercayaan calon pembeli.</div>
+    </div>
+    <div class="usp-card">
+      <div class="usp-icon">💰</div>
+      <div class="usp-title">Harga Kompetitif</div>
+      <div class="usp-text">Langsung dari petani, memotong jalur distribusi. Lebih terjangkau dari pemasok perantara manapun.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TARGET -->
+<section class="target">
+  <div class="section-eyebrow">Target Pasar</div>
+  <h2 class="section-title">Cocok untuk Siapa?</h2>
+  <p class="section-sub">Mandira Farm melayani berbagai segmen pelanggan — dari peternak pemula hingga pelaku kuliner profesional.</p>
+  <div class="target-grid">
+    <div class="target-card">
+      <span class="target-emoji">🌱</span>
+      <div class="target-name">Wirausahawan Pemula</div>
+      <div class="target-desc">Modal kecil, potensi margin tinggi. Starter kit tersedia untuk mulai dari nol.</div>
+    </div>
+    <div class="target-card">
+      <span class="target-emoji">🐟</span>
+      <div class="target-name">Peternak Berpengalaman</div>
+      <div class="target-desc">Bibit berkualitas, diversifikasi usaha budidaya akuakultur.</div>
+    </div>
+    <div class="target-card">
+      <span class="target-emoji">🍽️</span>
+      <div class="target-name">Pelaku Kuliner</div>
+      <div class="target-desc">Restoran &amp; warung — lobster segar langsung dari produsen tanpa perantara.</div>
+    </div>
+    <div class="target-card">
+      <span class="target-emoji">🎓</span>
+      <div class="target-name">Pelajar &amp; Mahasiswa</div>
+      <div class="target-desc">Riset, skripsi agribisnis, atau bekal wirausaha mandiri pasca-studi.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOSMED -->
+<section class="sosmed">
+  <div class="section-eyebrow">Media Sosial</div>
+  <h2 class="section-title">Temukan Kami di Sini</h2>
+  <p class="section-sub">Konten edukasi, promo harian, dan behind-the-scenes kolam budidaya setiap hari.</p>
+  <div class="platform-grid">
+    <div class="platform-card">
+      <div class="platform-top">
+        <div class="platform-icon-wrap" style="background:#fce4ec;">📸</div>
+        <div>
+          <div class="platform-name">Instagram</div>
+          <div class="platform-handle">@MandiraFarm</div>
+        </div>
+      </div>
+      <div class="platform-target">🎯 Target: 1.000+ follower dalam 6 bulan</div>
+      <div class="platform-tags">
+        <span class="tag tag-green">Feed estetik</span>
+        <span class="tag tag-green">Reels tutorial</span>
+        <span class="tag tag-green">Stories promo</span>
+      </div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-top">
+        <div class="platform-icon-wrap" style="background:#e8f5e9;">🎵</div>
+        <div>
+          <div class="platform-name">TikTok</div>
+          <div class="platform-handle">Mandira Farm</div>
+        </div>
+      </div>
+      <div class="platform-target">✅ Realisasi: 1.240 follower (melampaui target!)</div>
+      <div class="platform-tags">
+        <span class="tag tag-green">Behind-the-scenes</span>
+        <span class="tag tag-green">Tips singkat</span>
+        <span class="tag tag-green">Konten viral</span>
+      </div>
+    </div>
+    <div class="platform-card">
+      <div class="platform-top">
+        <div class="platform-icon-wrap" style="background:#fff3e0;">🛍️</div>
+        <div>
+          <div class="platform-name">Shopee &amp; Tokopedia</div>
+          <div class="platform-handle">Mandira Farm Official</div>
+        </div>
+      </div>
+      <div class="platform-target">🚚 COD tersedia, gratis ongkir, flash sale</div>
+      <div class="platform-tags">
+        <span class="tag tag-green">Bibit</span>
+        <span class="tag tag-green">Starter kit</span>
+        <span class="tag tag-green">Lobster konsumsi</span>
+      </div>
+    </div>
+  </div>
+  <p style="font-size:14px; font-weight:600; color:var(--green-600); margin-bottom:12px;">Framework Konten 40-30-30:</p>
+  <div class="content-mix">
+    <span class="mix-pill mix-edu">📚 40% Edukasi — 4×/minggu</span>
+    <span class="mix-pill mix-promo">📣 30% Promosi — 3×/minggu</span>
+    <span class="mix-pill mix-int">🗳️ 30% Interaktif — 3×/minggu</span>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="metrics">
+  <div class="section-eyebrow">Performa</div>
+  <h2 class="section-title">Simulasi Evaluasi Bulan Pertama</h2>
+  <p class="section-sub">Hasil simulasi performa media sosial dan penjualan di bulan pertama operasional Mandira Farm.</p>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-val" style="color:var(--green-400);">1.240</div>
+      <div class="metric-lbl">Follower TikTok</div>
+      <span class="metric-pill pill-green">✅ Melampaui target</span>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val" style="color:#F57F17;">387</div>
+      <div class="metric-lbl">Follower Instagram</div>
+      <span class="metric-pill pill-amber">⚠️ Perlu ditingkatkan</span>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val" style="color:var(--green-400);">22.000</div>
+      <div class="metric-lbl">Total Views Konten</div>
+      <span class="metric-pill pill-green">✅ Melampaui target</span>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val" style="color:var(--green-400);">73</div>
+      <div class="metric-lbl">Pesan WA Masuk</div>
+      <span class="metric-pill pill-green">✅ Melampaui target</span>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val" style="color:var(--green-400);">14</div>
+      <div class="metric-lbl">Komentar/Postingan</div>
+      <span class="metric-pill pill-green">✅ Melampaui target</span>
+    </div>
+    <div class="metric-card">
+      <div class="metric-val" style="color:#F57F17;">2,74 Jt</div>
+      <div class="metric-lbl">Revenue Bulan 1</div>
+      <span class="metric-pill pill-amber">⚠️ Hampir tercapai</span>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section class="contact" id="kontak">
+  <div class="section-eyebrow">Hubungi Kami</div>
+  <h2 class="section-title">Mulai Pesan Sekarang</h2>
+  <div class="contact-grid">
+    <div>
+      <p style="font-size:15px; color:#555; margin-bottom:1.75rem; line-height:1.75;">Kami siap melayani pertanyaan, konsultasi budidaya, dan pemesanan produk. Respons maksimal 2 jam pada hari kerja.</p>
+      <div class="contact-item">
+        <div class="contact-icon-wrap">📱</div>
+        <div>
+          <div class="contact-lbl">WhatsApp Business</div>
+          <div class="contact-val">+62 813-9818-4984</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-wrap">✉️</div>
+        <div>
+          <div class="contact-lbl">Email</div>
+          <div class="contact-val">info@mandirafarm.id</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-wrap">📍</div>
+        <div>
+          <div class="contact-lbl">Lokasi Kolam</div>
+          <div class="contact-val">Cilegon, Banten (kunjungan dengan perjanjian H-2)</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon-wrap">📸</div>
+        <div>
+          <div class="contact-lbl">Instagram</div>
+          <div class="contact-val">@MandiraFarm</div>
+        </div>
+      </div>
+    </div>
+    <div class="form-wrap">
+      <div class="form-title">📋 Form Pemesanan Cepat</div>
+      <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="f-nama" placeholder="Masukkan nama Anda" />
+      </div>
+      <div class="form-group">
+        <label>Produk yang Diminati</label>
+        <select id="f-produk">
+          <option value="">Pilih produk...</option>
+          <option>Bibit Lobster (1–2 Bulan)</option>
+          <option>Ukuran Indukan (3–4 Bulan)</option>
+          <option>Lobster Konsumsi</option>
+          <option>Starter Kit Budidaya</option>
+          <option>Kelas Pelatihan Online (Rp 350.000)</option>
+          <option>Kelas Pelatihan Offline (Rp 500.000)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Kota / Lokasi Pengiriman</label>
+        <input type="text" id="f-kota" placeholder="Contoh: Jakarta Selatan" />
+      </div>
+      <div class="form-group">
+        <label>Nomor WhatsApp Anda</label>
+        <input type="tel" id="f-wa" placeholder="+62..." />
+      </div>
+      <a id="btn-wa" href="#" class="btn-wa" onclick="sendWA(event)">
+        💬 Kirim via WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🦞 Mandira Farm</div>
+  <div class="footer-tagline">"Dari Kolam ke Meja, Kualitas Terjaga"</div>
+  <div class="footer-socials">
+    <a href="https://instagram.com/MandiraFarm" target="_blank" class="social-btn" title="Instagram">📸</a>
+    <a href="https://tiktok.com/@MandiraFarm" target="_blank" class="social-btn" title="TikTok">🎵</a>
+    <a href="https://wa.me/6281398184984" target="_blank" class="social-btn" title="WhatsApp">📱</a>
+    <a href="https://shopee.co.id" target="_blank" class="social-btn" title="Shopee">🛍️</a>
+  </div>
+  <div class="footer-links">
+    <a href="#produk">Produk</a>
+    <a href="#pelatihan">Pelatihan</a>
+    <a href="#tentang">Tentang Kami</a>
+    <a href="#kontak">Kontak</a>
+    <a href="#">Blog Budidaya</a>
+    <a href="#">Kebijakan Pengiriman</a>
+  </div>
+  <hr class="footer-divider" />
+  <div class="footer-copy">© 2026 Mandira Farm — Cilegon, Banten, Indonesia &nbsp;|&nbsp; @MandiraFarm &nbsp;|&nbsp; info@mandirafarm.id</div>
+</footer>
+
+<script>
+function sendWA(e) {
+  e.preventDefault();
+  const nama = document.getElementById('f-nama').value.trim();
+  const produk = document.getElementById('f-produk').value;
+  const kota = document.getElementById('f-kota').value.trim();
+  const wa = document.getElementById('f-wa').value.trim();
+  if (!nama || !produk || !kota) {
+    alert('Mohon lengkapi nama, produk, dan kota pengiriman.');
+    return;
+  }
+  const msg = `Halo Mandira Farm! 🦞\n\nSaya ingin memesan:\n👤 Nama: ${nama}\n📦 Produk: ${produk}\n📍 Kota: ${kota}\n📱 WA saya: ${wa || '-'}\n\nMohon informasi lebih lanjut. Terima kasih!`;
+  window.open('https://wa.me/6281398184984?text=' + encodeURIComponent(msg), '_blank');
+}
+</script>
+
+</body>
+</html>
